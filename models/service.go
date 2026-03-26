@@ -53,3 +53,24 @@ func roomInPath(path []*Room, room *Room) bool {
 	}
 	return false
 }
+
+func FindShortestPaths(graph *Graph) [][]*Room {
+	allPaths := FindAllPaths(graph)
+	if len(allPaths) == 0 {
+		return [][]*Room{}
+	}
+	shortest := len(allPaths[0])
+	for _, path := range allPaths {
+		if len(path) < shortest {
+			shortest = len(path)
+		}
+	}
+	result := [][]*Room{}
+	for _, path := range allPaths {
+		if len(path) == shortest {
+			result = append(result, path)
+		}
+	}
+	
+	return result
+}
